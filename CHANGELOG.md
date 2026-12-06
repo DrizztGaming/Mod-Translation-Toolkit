@@ -1,5 +1,16 @@
 ﻿# Changelog
 
+## v0.11.0
+
+- Optimized RimWorld Def extraction, inheritance lookup, language matching and coverage.
+- Added Deep Scan, Language First and Hybrid Scan modes with stage timings.
+- Added in-session cache for the last unchanged Def extraction; XML content hashes invalidate changed files.
+- Simplified the translation workspace with collapsible tool groups and wrapped text.
+- Added experimental OpenAI-compatible local LLM translation, contextual batches, background LLM calls and improved response validation.
+- Improved protection and validation of RimWorld placeholders.
+- Windows user benchmark (The Dead Man’s Switch): 6777 entries preserved, first scan approximately 10 seconds; repeat scan reported almost immediate.
+- Full scan remains synchronous. Hybrid can consolidate cross-file keys; use Deep Scan for maximal extraction.
+
 ## v0.10.26
 
 - Expanded the persistent EN→PL panel beside **Localization status** with a bundled 138-entry offline starter lexicon.

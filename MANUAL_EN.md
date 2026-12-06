@@ -220,3 +220,21 @@ The Glossary editor also includes **Export for sharing** and **Import from trans
 ## v0.10.24: correct coverage after translation update
 
 After using **Update existing translation**, target-language coverage is now recalculated from the translation mod that was just loaded. Preserved translations are immediately reflected in the coverage statistics instead of a misleading `0/...` state.
+
+## OpenAI-compatible local LLM (v0.11.0)
+
+Start LM Studio's local server or Ollama. In Translation API, choose OpenAI-compatible (LLM), enter the base URL (LM Studio: http://localhost:1234/v1; Ollama: http://localhost:11434/v1), load models or enter the exact model ID, and test translation. Set timeout and temperature as needed. Keys are optional for unauthenticated local servers and protected by DPAPI when saved. Remote authenticated servers require HTTPS.
+
+This experimental build sends one entry per request and validates JSON and protected markers. Review translations before packaging; the existing glossary and checkpoints apply.
+
+### Test3: batches and context
+RimWorld Mod and Game support batch sizes 1–50 (default 5), per-entry glossary preferences and automatic splitting of invalid batches. A failed singleton or transport failure stops the operation. Other profiles still use one request per entry.
+
+### Test4: background translation
+RimWorld Mod and Game show a responsive progress window with a scrollable preview, ETA and stop-after-request. Invalid singleton responses are retried once, then skipped and recorded in a local CSV. Transport failures stop the run. The main window is disabled during translation to prevent conflicting edits.
+
+### Test5: output cap and cancellation
+MTT calculates a max_tokens allowance (128–8192) based on protected source length and entry count. Truncated completions are rejected and split, with one retry for a singleton. The dark progress window displays split reasons and updates the bar for each result. Cancel now attempts to stop the active client request; the server may continue generating. Start with batch size 3–5 and temperature 0.2.
+
+### Test6
+Aligned JSON input/output and legacy response compatibility. Max tokens is configurable (0 = automatic). Five consecutive rejected entries stop the run. REVIEW marks unchanged output for inspection. Token totals include only requests reporting usage.

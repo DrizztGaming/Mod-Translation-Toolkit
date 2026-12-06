@@ -1,11 +1,11 @@
 ﻿# Mod Translation Toolkit
 
-> **v0.10.26:** Added a persistent offline EN→PL helper panel with selectable alternatives, safe double-click insertion and Add to Glossary.
+> **v0.11.0:** Faster RimWorld scanning, improved translation workspace, and experimental OpenAI-compatible local LLM support.
 
 
 A Windows desktop helper for translating game mods.
 
-> **Current experimental release:** v0.10.26  
+> **Current release:** v0.11.0
 > **Supported profiles:** RimWorld Game, RimWorld Mod, Kenshi Game, Project Zomboid Game (experimental), Project Zomboid Mod (experimental)
 
 The project started as a small RimWorld translation helper and is being prepared as a multi-game toolkit with separate game profiles.

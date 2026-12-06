@@ -220,3 +220,21 @@ W edytorze Glossary dostępne są też przyciski **Eksportuj do udostępnienia**
 ## Nowości v0.10.24: poprawne statystyki po aktualizacji
 
 Po użyciu **Aktualizuj istniejące tłumaczenie** pasek stanu lokalizacji jest teraz przeliczany na podstawie właśnie wczytanego moda tłumaczeniowego. Zachowane tłumaczenia są od razu widoczne w statystykach, zamiast błędnego `0/...`.
+
+## Lokalny LLM (v0.11.0)
+
+Uruchom serwer LM Studio lub Ollama. W Translation API wybierz OpenAI-compatible (LLM), wpisz adres bazowy (LM Studio: http://localhost:1234/v1; Ollama: http://localhost:11434/v1), pobierz listę modeli lub wpisz dokładny identyfikator modelu, następnie wykonaj test tłumaczenia. Domyślny timeout wynosi 300 sekund, temperatura 0,2. Klucz jest opcjonalny dla lokalnych serwerów bez autoryzacji; zapisany klucz jest chroniony DPAPI. Zdalne serwery wymagające klucza muszą używać HTTPS.
+
+Wersja eksperymentalna wysyła jeden wpis na żądanie, sprawdza JSON i znaczniki oraz korzysta z dotychczasowego glosariusza i mechanizmu zapisu postępu. Przejrzyj tłumaczenia przed budową paczki.
+
+### Test3: paczki i kontekst
+Wybierz Batch size (1–50, domyślnie 5). RimWorld Mod i RimWorld Game wysyłają grupy wpisów wraz z dopasowanymi zaleceniami terminologicznymi. W razie niepoprawnej odpowiedzi paczka zostaje podzielona; błąd pojedynczego wpisu zatrzymuje operację. Pozostałe profile nadal wysyłają pojedyncze wpisy. W RimWorld Mod zapisuj lub eksportuj wyniki przed zmianą wersji.
+
+### Test4: tłumaczenie w tle
+RimWorld Mod i Game otwierają okno postępu z przewijalnymi wynikami, ETA i przyciskiem zatrzymania po bieżącym żądaniu. Nie zmieniaj źródła w trakcie pracy; okno główne zostaje zablokowane. Niepoprawne pojedyncze wpisy po ponownej próbie pozostają puste, a program kontynuuje. Raport błędów CSV znajduje się w folderze ustawień MTT, którego ścieżkę wyświetli komunikat końcowy. Błąd transportu zatrzymuje całą operację.
+
+### Test5: limit odpowiedzi i anulowanie
+MTT wylicza limit `max_tokens` (128–8192) zależnie od długości chronionego tekstu i liczby wpisów. Odpowiedź ucięta przez limit nie jest zapisywana: paczka dzieli się automatycznie, a pojedynczy wpis jest ponawiany raz. Okno postępu pokazuje przyczynę podziału, aktualizuje pasek po każdym wyniku i ma ciemne kolory. „Anuluj teraz” próbuje przerwać aktywne żądanie po stronie klienta; serwer może nadal generować. Na początek zalecamy Batch size 3–5 i temperaturę 0,2.
+
+### Test6
+Format wejściowy i wyjściowy JSON jest ujednolicony; zachowana jest zgodność ze starszym formatem. Limit tokenów można zmienić w ustawieniach API (0 = automatyczny). Po pięciu kolejnych odrzuconych wpisach tłumaczenie zatrzymuje się. Status REVIEW wskazuje wpis identyczny ze źródłem, wymagający kontroli. Licznik tokenów obejmuje tylko żądania, dla których serwer zwrócił usage.
